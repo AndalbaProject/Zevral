@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday My Everything</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:ital,wght@0,200;0,300;0,400;1,300&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg:       #03131f;
+            --bg2:      #062436;
+            --rose:     #5fd0e0;
+            --rose-dim: #3a9aab;
+            --gold:     #6fe0c4;
+            --gold-dim: #3fae93;
+            --text:     #e6f4f8;
+            --text-dim: rgba(230,244,248,0.55);
+            --border:   rgba(95,208,224,0.14);
+            --glow:     rgba(95,208,224,0.18);
+        }
+
+        *, *::before, *::after {
+            margin: 0; padding: 0;
+            box-sizing: border-box;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            background-color: var(--bg);
+            background-image: linear-gradient(180deg, #03131f 0%, #062436 45%, #04304a 100%);
+            background-attachment: fixed;
+            color: var(--text);
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 300;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ─── NOISE TEXTURE OVERLAY ─── */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 1000;
+            opacity: 0.4;
+        }
+
+        /* ─── PETAL PARTICLES ─── */
+        #petal-canvas {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 50;
+        }
+
+        /* ─── AMBIENT ORBS ─── */
+        .orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            pointer-events: none;
+            z-index: 0;
+        }
+        .orb-1 {
+            width: clamp(300px, 50vw, 600px);
+            height: clamp(300px, 50vw, 600px);
+            background: radial-gradient(circle, rgba(40,140,180,0.20) 0%, transparent 70%);
+            top: -10%; right: -10%;
+            animation: orbDrift1 18s ease-in-out infinite alternate;
+        }
+        .orb-2 {
+            width: clamp(200px, 40vw, 450px);
+            height: clamp(200px, 40vw, 450px);
+            background: radial-gradient(circle, rgba(30,90,160,0.18) 0%, transparent 70%);
+            bottom: 20%; left: -5%;
+            animation: orbDrift2 22s ease-in-out infinite alternate;
+        }
+        .orb-3 {
+            width: clamp(150px, 30vw, 350px);
+            height: clamp(150px, 30vw, 350px);
+            background: radial-gradient(circle, rgba(111,224,196,0.12) 0%, transparent 70%);
+            top: 50%; left: 40%;
+            animation: orbDrift1 15s ease-in-out infinite alternate-reverse;
+        }
+        @keyframes orbDrift1 {
+            from { transform: translate(0,0) scale(1); }
+            to   { transform: translate(40px,60px) scale(1.15); }
+        }
+        @keyframes orbDrift2 {
+            from { transform: translate(0,0) scale(1); }
+            to   { transform: translate(-30px,40px) scale(1.1); }
+        }
+
+        /* ─── OVERLAY / GIFT SCREEN ─── */
+        #overlay {
+            position: fixed;
+            inset: 0;
+            background: var(--bg);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 900;
+            cursor: pointer;
+            transition: opacity 1.2s cubic-bezier(0.4,0,0.2,1), visibility 1.2s;
+            gap: 0;
+        }
+
+        #overlay.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .overlay-glow {
+            position: absolute;
+            width: clamp(200px, 60vw, 400px);
+            height: clamp(200px, 60vw, 400px);
+            background: radial-gradient(circle, rgba(95,208,224,0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: pulseGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.3); opacity: 0.6; }
+        }
+
+        .gift-wrap {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 28px;
+        }
+
+        .gift-icon {
+            font-size: clamp(64px, 16vw, 96px);
+            animation: floatGift 3s ease-in-out infinite;
+            filter: drop-shadow(0 0 30px rgba(95,208,224,0.5));
+            line-height: 1;
+        }
+
+        @keyframes floatGift {
+            0%, 100% { transform: translateY(0) rotate(-3deg); }
+            50% { transform: translateY(-18px) rotate(3deg); }
+        }
+
+        .overlay-label {
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 200;
+            font-size: clamp(11px, 3vw, 13px);
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--rose);
+            opacity: 0.8;
+        }
+
+        .overlay-hint {
+            font-size: clamp(10px, 2.5vw, 12px);
+            letter-spacing: 2px;
+            opacity: 0.4;
+            text-transform: uppercase;
+            animation: blink 2.5s ease-in-out infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 0.4; }
+            50% { opacity: 0.15; }
+        }
+
+        /* ─── MUSIC PLAYER ─── */
+        .music-player {
+            position: fixed;
+            bottom: clamp(16px, 4vw, 24px);
+            left: clamp(16px, 4vw, 24px);
+            background: rgba(6, 36, 54, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            padding: clamp(10px,2.5vw,14px) clamp(14px,4vw,22px);
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            gap: clamp(10px, 3vw, 16px);
+            border: 1px solid var(--border);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.4), 0 0 0 1px rgba(95,208,224,0.05) inset;
+            z-index: 200;
+            max-width: calc(100vw - 32px);
+        }
+
+        .disc {
+            width: clamp(32px,8vw,42px);
+            height: clamp(32px,8vw,42px);
+            background: conic-gradient(from 0deg, #0a3a52, #1b7a96, #0a3a52);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: clamp(14px,4vw,18px);
+            flex-shrink: 0;
+            animation: spin 5s linear infinite paused;
+            box-shadow: 0 0 16px rgba(95,208,224,0.2);
+        }
+
+        .disc.playing { animation-play-state: running; }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        .track-info { flex: 1; min-width: 0; }
+
+        .track-title {
+            font-size: clamp(11px,3vw,13px);
+            font-weight: 400;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .track-artist {
+            font-size: clamp(10px,2.5vw,11px);
+            color: var(--text-dim);
+            margin-top: 2px;
+        }
+
+        .play-btn {
+            background: rgba(95,208,224,0.12);
+            border: 1px solid var(--border);
+            color: var(--rose);
+            width: clamp(28px,7vw,36px);
+            height: clamp(28px,7vw,36px);
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: clamp(12px,3vw,15px);
+            flex-shrink: 0;
+            transition: background 0.3s, transform 0.2s;
+        }
+
+        .play-btn:hover { background: rgba(95,208,224,0.22); transform: scale(1.1); }
+
+        /* ─── MAIN CONTENT ─── */
+        #main-content {
+            display: none;
+            opacity: 0;
+            transition: opacity 1.8s ease;
+            position: relative;
+            z-index: 10;
+        }
+
+        #main-content.visible {
+            display: block;
+        }
+
+        #main-content.fade-in {
+            opacity: 1;
+        }
+
+        /* ─── SCROLL REVEAL ─── */
+        .reveal {
+            opacity: 0;
+            transform: translateY(36px);
+            transition: opacity 0.9s cubic-bezier(0.4,0,0.2,1), transform 0.9s cubic-bezier(0.4,0,0.2,1);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ─── WRAPPER ─── */
+        .wrapper {
+            max-width: 560px;
+            margin: 0 auto;
+            padding: 0 clamp(20px, 6vw, 40px) 120px;
+        }
+
+        /* ─── HERO ─── */
+        .hero {
+            min-height: 100svh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 80px 0 60px;
+            position: relative;
+        }
+
+        .hero-eyebrow {
+            font-size: clamp(10px,2.5vw,12px);
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: var(--rose-dim);
+            margin-bottom: 24px;
+            font-style: italic;
+        }
+
+        .hero-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(44px, 13vw, 76px);
+            font-weight: 300;
+            line-height: 1.08;
+            letter-spacing: -0.02em;
+            margin-bottom: 28px;
+            background: linear-gradient(160deg, #e6f4f8 30%, #5fd0e0 65%, #6fe0c4 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-sub {
+            font-size: clamp(13px,3.5vw,15px);
+            color: var(--text-dim);
+            max-width: 340px;
+            line-height: 1.75;
+            margin-bottom: 48px;
+        }
+
+        .scroll-indicator {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            opacity: 0.35;
+            animation: scrollBob 2.5s ease-in-out infinite;
+        }
+
+        .scroll-indicator span {
+            font-size: 10px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .scroll-line {
+            width: 1px;
+            height: 40px;
+            background: linear-gradient(to bottom, var(--rose), transparent);
+        }
+
+        @keyframes scrollBob {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(8px); }
+        }
+
+        /* ─── DIVIDER ─── */
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin: 0 0 80px;
+            opacity: 0.25;
+        }
+
+        .divider::before, .divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(to right, transparent, var(--rose), transparent);
+        }
+
+        .divider-icon { font-size: 12px; }
+
+        /* ─── SECTION GENERIC ─── */
+        .section { margin-bottom: clamp(80px, 18vw, 120px); }
+
+        .eyebrow {
+            font-size: clamp(10px,2.5vw,11px);
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--rose-dim);
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(26px, 7vw, 36px);
+            font-weight: 300;
+            line-height: 1.2;
+            margin-bottom: clamp(24px,6vw,36px);
+            letter-spacing: -0.01em;
+        }
+
+        /* ─── CARD GRID ─── */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: clamp(10px,3vw,14px);
+        }
+
+        @media (max-width: 360px) {
+            .grid-container { grid-template-columns: 1fr; }
+        }
+
+        .card {
+            background: linear-gradient(135deg, rgba(255,255,255,0.04), rgba(255,255,255,0.01));
+            border: 1px solid var(--border);
+            padding: clamp(18px,4.5vw,26px) clamp(16px,4vw,22px);
+            border-radius: 18px;
+            text-align: left;
+            transition: transform 0.35s cubic-bezier(0.4,0,0.2,1), border-color 0.35s, box-shadow 0.35s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(95,208,224,0.25), transparent);
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(95,208,224,0.22);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3), 0 0 0 1px rgba(95,208,224,0.1);
+        }
+
+        .card-icon {
+            font-size: clamp(22px,5.5vw,28px);
+            margin-bottom: clamp(12px,3vw,16px);
+            display: block;
+        }
+
+        .card-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(16px,4vw,19px);
+            font-weight: 400;
+            margin-bottom: 8px;
+            color: var(--rose);
+        }
+
+        .card-desc {
+            font-size: clamp(11px,2.8vw,13px);
+            color: var(--text-dim);
+            line-height: 1.6;
+        }
+
+        /* ─── GARDEN SECTION ─── */
+        .garden-box {
+            background: linear-gradient(160deg, rgba(95,208,224,0.05), rgba(30,110,170,0.06));
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: clamp(28px,7vw,44px) clamp(20px,5vw,36px);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .garden-box::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at 50% 0%, rgba(95,208,224,0.08), transparent 60%);
+            pointer-events: none;
+        }
+
+        .flowers-row {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: clamp(12px,4vw,24px);
+            margin-bottom: clamp(20px,5vw,28px);
+        }
+
+        .flower-item {
+            font-size: clamp(28px,8vw,40px);
+            cursor: pointer;
+            transition: transform 0.3s cubic-bezier(0.4,0,0.2,1), filter 0.3s;
+            filter: saturate(0.7) brightness(0.9);
+            user-select: none;
+            position: relative;
+        }
+
+        .flower-item:hover {
+            transform: scale(1.35) rotate(8deg);
+            filter: saturate(1.3) brightness(1.1);
+        }
+
+        .flower-item.bloomed {
+            animation: bloom 0.5s cubic-bezier(0.4,0,0.2,1);
+            filter: saturate(1.3) brightness(1.2);
+        }
+
+        @keyframes bloom {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.6) rotate(12deg); }
+            100% { transform: scale(1.35) rotate(8deg); }
+        }
+
+        #garden-message {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(15px,4vw,18px);
+            font-style: italic;
+            font-weight: 300;
+            color: var(--rose);
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 clamp(8px,2vw,16px);
+            transition: opacity 0.35s;
+            line-height: 1.6;
+        }
+
+        /* ─── SINGLE LAYOUT LETTER DISPLAY ─── */
+        .letter-display-box {
+            background: linear-gradient(135deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: clamp(24px, 6vw, 40px);
+            text-align: left;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+
+        .letter-display-box::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(95,208,224,0.3), transparent);
+        }
+
+        .letter-paragraph {
+            font-size: clamp(13px, 3.4vw, 15px);
+            color: var(--text-dim);
+            line-height: 1.85;
+            margin-bottom: 24px;
+        }
+
+        .letter-paragraph:last-child {
+            margin-bottom: 0;
+        }
+
+        .letter-highlight {
+            color: var(--rose);
+            font-weight: 400;
+        }
+
+        .letter-tag {
+            display: inline-block;
+            margin-top: 12px;
+            font-size: clamp(11px, 2.8vw, 13px);
+            color: var(--gold);
+            letter-spacing: 2px;
+            font-weight: 500;
+        }
+
+        /* ─── CLOSING LETTER ─── */
+        .closing-letter {
+            background: linear-gradient(160deg, rgba(95,208,224,0.06), rgba(30,110,170,0.05));
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: clamp(32px,8vw,56px) clamp(24px,6vw,44px);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .closing-letter::before {
+            content: '❝';
+            position: absolute;
+            top: 20px; left: 28px;
+            font-size: 80px;
+            font-family: Georgia, serif;
+            color: var(--rose);
+            opacity: 0.08;
+            line-height: 1;
+        }
+
+        .closing-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(30px,8vw,46px);
+            font-weight: 300;
+            font-style: italic;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, var(--text) 40%, var(--rose));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .closing-body {
+            font-size: clamp(13px,3.2vw,15px);
+            color: var(--text-dim);
+            line-height: 1.85;
+            margin-bottom: 36px;
+        }
+
+        .closing-sig {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(16px,4vw,20px);
+            font-style: italic;
+            color: var(--rose-dim);
+        }
+
+        .closing-stars {
+            margin-top: 24px;
+            font-size: 14px;
+            letter-spacing: 8px;
+            opacity: 0.35;
+        }
+
+        /* ─── PLAYLIST (spotify-style) ─── */
+        .playlist-box {
+            background: linear-gradient(160deg, rgba(95,208,224,0.05), rgba(30,110,170,0.06));
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: clamp(20px,5vw,30px) clamp(16px,4vw,26px);
+            position: relative;
+            overflow: hidden;
+        }
+        .playlist-head {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: clamp(18px,4vw,26px);
+        }
+        .playlist-cover {
+            width: clamp(58px,15vw,76px);
+            height: clamp(58px,15vw,76px);
+            border-radius: 14px;
+            background: conic-gradient(from 45deg, #0a3a52, #1b7a96, #5fd0e0, #0a3a52);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: clamp(26px,7vw,34px);
+            flex-shrink: 0;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+        }
+        .playlist-meta .pl-label {
+            font-size: clamp(9px,2.4vw,10px);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--rose-dim);
+        }
+        .playlist-meta .pl-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(20px,5.5vw,28px);
+            font-weight: 400;
+            margin: 2px 0 4px;
+        }
+        .playlist-meta .pl-sub {
+            font-size: clamp(10px,2.6vw,12px);
+            color: var(--text-dim);
+        }
+        .track-list { display: flex; flex-direction: column; gap: 6px; }
+        .track-row {
+            display: flex;
+            align-items: center;
+            gap: clamp(10px,3vw,14px);
+            padding: clamp(9px,2.5vw,12px) clamp(8px,2.5vw,12px);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: background 0.25s;
+        }
+        .track-row:hover { background: rgba(95,208,224,0.08); }
+        .track-row.active { background: rgba(95,208,224,0.12); }
+        .track-num {
+            width: 20px;
+            text-align: center;
+            font-size: clamp(11px,3vw,13px);
+            color: var(--text-dim);
+            flex-shrink: 0;
+        }
+        .track-row.active .track-num { color: var(--rose); }
+        .track-row.active .track-num::before {
+            content: '♫';
+        }
+        .track-row.active .track-num span { display: none; }
+        .track-thumb {
+            width: clamp(38px,10vw,46px);
+            height: clamp(38px,10vw,46px);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: clamp(18px,5vw,22px);
+            flex-shrink: 0;
+            background: linear-gradient(135deg, rgba(95,208,224,0.18), rgba(30,110,170,0.18));
+        }
+        .track-meta { flex: 1; min-width: 0; }
+        .track-meta .tm-title {
+            font-size: clamp(13px,3.4vw,15px);
+            font-weight: 400;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .track-row.active .tm-title { color: var(--rose); }
+        .track-meta .tm-artist {
+            font-size: clamp(11px,2.8vw,12px);
+            color: var(--text-dim);
+            margin-top: 2px;
+        }
+        .track-play {
+            font-size: clamp(13px,3.5vw,16px);
+            color: var(--rose);
+            opacity: 0;
+            transition: opacity 0.25s;
+            flex-shrink: 0;
+            width: 22px;
+            text-align: center;
+        }
+        .track-row:hover .track-play,
+        .track-row.active .track-play { opacity: 1; }
+
+        /* ─── FOOTER ─── */
+        .site-footer {
+            text-align: center;
+            padding: 48px 0 32px;
+            font-size: 11px;
+            letter-spacing: 2px;
+            color: var(--text-dim);
+            opacity: 0.4;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+
+    <canvas id="petal-canvas"></canvas>
+
+    <audio id="audioPlayer" preload="auto"></audio>
+
+    <div id="overlay">
+        <div class="overlay-glow"></div>
+        <div class="gift-wrap">
+            <div class="gift-icon">🐚</div>
+            <div class="overlay-label">a gift from the deep blue</div>
+            <div class="overlay-hint">tap to unwrap</div>
+        </div>
+    </div>
+
+    <div class="music-player">
+        <div class="disc" id="musicDisc">🎵</div>
+        <div class="track-info">
+            <div class="track-title" id="trackTitle">Bahagia</div>
+            <div class="track-artist" id="trackArtist">GAC</div>
+        </div>
+        <button class="play-btn" id="prevBtn" onclick="prevTrack()" aria-label="Previous track">⏮</button>
+        <button class="play-btn" id="playBtn" onclick="toggleMusic()" aria-label="Toggle music">▶</button>
+        <button class="play-btn" id="nextBtn" onclick="nextTrack()" aria-label="Next track">⏭</button>
+    </div>
+
+    <div id="main-content">
+        <div class="wrapper">
+
+            <section class="hero">
+                <p class="hero-eyebrow reveal">a birthday tide of blue</p>
+                <h1 class="hero-title reveal">Happy Birthday,<br>to One of <em>My Hero</em></h1>
+                <p class="hero-sub reveal">Hari ini dunia merayakan hari saat seseorang yang luar biasa lahir.<br><br>Mungkin bagimu ini hanya satu tanggal lagi di kalender. Tapi bagi orang-orang yang mengenalmu, hari ini adalah pengingat bahwa dunia menjadi sedikit lebih baik karena kehadiranmu.<br><br>Terima kasih sudah menjadi dirimu sendiri.</p>
+                <div class="scroll-indicator reveal">
+                    <span>scroll</span>
+                    <div class="scroll-line"></div>
+                </div>
+            </section>
+
+            <div class="divider reveal"><span class="divider-icon">✦</span></div>
+
+            <section class="section">
+                <div class="reveal">
+                    <span class="eyebrow">the little things, the big things</span>
+                    <h2 class="section-title">Things I Appreciate<br>About You</h2>
+                </div>
+                <div class="grid-container">
+                    <div class="card reveal">
+                        <span class="card-icon">💫</span>
+                        <div class="card-title">Your Presence</div>
+                        <div class="card-desc">Kamu punya cara unik membuat orang merasa lebih nyaman hanya dengan berada di dekatmu.</div>
+                    </div>
+                    <div class="card reveal">
+                        <span class="card-icon">🛡️</span>
+                        <div class="card-title">Your Strength</div>
+                        <div class="card-desc">Banyak hal yang mungkin tidak orang lihat, tapi aku tahu kamu sudah melewati banyak hal dan tetap berdiri sampai hari ini.</div>
+                    </div>
+                    <div class="card reveal">
+                        <span class="card-icon">🤝</span>
+                        <div class="card-title">Your Loyalty</div>
+                        <div class="card-desc">Kamu selalu berusaha ada untuk orang-orang yang kamu pedulikan, bahkan ketika dirimu sendiri sedang lelah.</div>
+                    </div>
+                    <div class="card reveal">
+                        <span class="card-icon">😄</span>
+                        <div class="card-title">Your Humor</div>
+                        <div class="card-desc">Terima kasih sudah membuat hari-hari biasa terasa lebih berwarna dengan candaan dan tingkahmu.</div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section reveal">
+                <span class="eyebrow">your birthday ocean</span>
+                <h2 class="section-title">An Ocean Full of<br>Wishes For You</h2>
+                <div class="garden-box">
+                    <div class="flowers-row">
+                        <div class="flower-item" onclick="showFlowerMessage(this, '🐬 — You Might be The Light.')">🐬</div>
+                        <div class="flower-item" onclick="showFlowerMessage(this, '🐠 — I am Proud of You.')">🐠</div>
+                        <div class="flower-item" onclick="showFlowerMessage(this, '🐢 — DO not Change, Just be Better.')">🐢</div>
+                        <div class="flower-item" onclick="showFlowerMessage(this, '🐙 — Having a Perfect Life.')">🐙</div>
+                        <div class="flower-item" onclick="showFlowerMessage(this, '🐳 — I Hope Life Treats You Well.')">🐳</div>
+                    </div>
+                    <p id="garden-message">✦ tap a sea creature to reveal its secret message ✦</p>
+                </div>
+            </section>
+
+            <section class="section reveal">
+                <span class="eyebrow">a little soundtrack for you</span>
+                <h2 class="section-title">Top 3 Lagu<br>Untukmu</h2>
+                <div class="playlist-box">
+                    <div class="playlist-head">
+                        <div class="playlist-cover">🎧</div>
+                        <div class="playlist-meta">
+                            <div class="pl-label">playlist</div>
+                            <div class="pl-name">For Zevral</div>
+                            <div class="pl-sub">3 lagu · diputar dengan sepenuh hati</div>
+                        </div>
+                    </div>
+                    <div class="track-list" id="trackList"></div>
+                </div>
+            </section>
+
+            <section class="section reveal">
+                <span class="eyebrow">our story, written</span>
+                <h2 class="section-title">A Letter For You</h2>
+                
+                <div class="letter-display-box">
+
+<p class="letter-paragraph">
+    Selamat ulang tahun, Zevral yang hebat. Delapan belas tahun lalu, tepatnya di tanggal 20 Juni 2008, dunia menyambut kelahiranmu. Matahari yang tadinya redup, perlahan-lahan tersenyum cerah menyinari kulit kemerahanmu. Burung-burung bernyanyi antusias di atas dahan-dahan pohon, mengabarkan ke seluruh penjuru dunia bahwa penantian orang tuamu telah berakhir.
+</p>
+
+<p class="letter-paragraph">
+    Tangan mungil yang dulu hanya mampu menggenggam jemari orang tuamu, kaki yang dulu sering membuatmu terhuyung, dan tawa renyah yang dulu memenuhi rumahmu, kini telah berubah. Kamu bisa menggenggam apapun dengan kedua tanganmu, berlari bebas kemanapun kamu mau, dan kini, kamu telah tumbuh jauh lebih hebat dari dirimu yang kemarin.
+</p>
+
+<p class="letter-paragraph">
+    Satu hal yang tidak berubah darimu adalah ketulusan hatimu. Ketika manusia lain memilih untuk melukai, kamu lebih memilih mengasihi. Ketika manusia lain memilih berpura-pura kuat, kamu sesekali menunjukkan sisi kemanusiaanmu untuk tetap menangis.
+</p>
+
+<p class="letter-paragraph">
+    Semoga, di usiamu yang baru, lembaran-lembaran menyakitkan kian mereda. Jalan yang semulanya terasa terjal kini mulai ditumbuhi bunga-bunga. Semoga takdir tidak terlalu keras padamu, Zevral. Semoga kebahagiaan dan kebaikan selalu bisa menjangkaumu sekalipun kamu terperosok ke dalam lubang hitam yang tak terjamah sinar mentari.
+</p>
+
+<p class="letter-paragraph">
+    Tetaplah menjadi manusia berhati mulia yang aku kenal. Aku tahu kamu hebat, aku tahu kamu kuat. Menangislah sesekali dan katakan "tidak" pada hal-hal di luar kendalimu. Kamu telah melakukan yang terbaik dan mengusahakan segalanya melampaui kemampuanmu.
+</p>
+
+<p class="letter-paragraph">
+    Maaf jika hadiahku tidak seberapa. Maaf terkadang menyulitkanmu dengan sifatku yang cengeng. Tolong tetaplah hidup sampai Tuhan berkata "cukup".
+</p>
+
+                <span class="eyebrow"></span>
+                <br>   — Dari teman baikmu, Zye. 🤍
+
+            </section>
+
+            <section class="section reveal">
+                <div class="closing-letter">
+                    <h2 class="closing-title">You Matter<br>More Than You Know</h2>
+                    <p class="closing-body">
+                        Mungkin tidak setiap hari kamu mendengar ini. Tapi keberadaanmu berarti.<br><br>
+                        Ada orang-orang yang tersenyum karena mengenalmu, merasa terbantu karena kebaikanmu, dan menyimpan kenangan baik karena pernah bertemu denganmu.<br><br>
+                        Di usia yang baru ini, semoga kamu menemukan lebih banyak alasan untuk bahagia, lebih banyak mimpi yang tercapai, dan lebih banyak orang yang menghargaimu sebagaimana kamu pantas dihargai.<br><br>
+                        Selamat ulang tahun. Dan terima kasih sudah hadir di dunia ini. 🤍
+                    </p>
+                    <div class="closing-sig">— Made with love, just for you 🤍</div>
+                    <div class="closing-stars">✦ ✦ ✦</div>
+                </div>
+            </section>
+
+        </div>
+
+        <footer class="site-footer">
+            made with love, just for you
+        </footer>
+    </div>
+
+    <script>
+        /* ── BUBBLE CANVAS ANIMATION ── */
+        const canvas = document.getElementById('petal-canvas');
+        const ctx = canvas.getContext('2d');
+        let petals = [];
+        let animating = false;
+
+        function resizeCanvas() {
+            canvas.width  = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        const PETAL_COLORS = [
+            'rgba(95,208,224,0.55)',
+            'rgba(80,180,205,0.45)',
+            'rgba(170,235,245,0.50)',
+            'rgba(60,150,190,0.40)',
+            'rgba(111,224,196,0.30)',
+        ];
+
+        function createPetal() {
+            return {
+                x: Math.random() * canvas.width,
+                y: canvas.height + 20,
+                size: Math.random() * 7 + 4,
+                speed: Math.random() * 1.2 + 0.8,
+                drift: (Math.random() - 0.5) * 0.8,
+                color: PETAL_COLORS[Math.floor(Math.random() * PETAL_COLORS.length)],
+                opacity: Math.random() * 0.4 + 0.25,
+            };
+        }
+
+        function drawPetal(p) {
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.globalAlpha = p.opacity;
+            ctx.strokeStyle = p.color;
+            ctx.lineWidth = 1.2;
+            ctx.beginPath();
+            ctx.arc(0, 0, p.size, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.globalAlpha = p.opacity * 0.5;
+            ctx.fillStyle = p.color;
+            ctx.beginPath();
+            ctx.arc(-p.size * 0.3, -p.size * 0.3, p.size * 0.28, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+        }
+
+        function animatePetals() {
+            if (!animating) return;
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            if (petals.length < 60 && Math.random() < 0.35) {
+                petals.push(createPetal());
+            }
+
+            petals = petals.filter(p => p.y > -30);
+
+            petals.forEach(p => {
+                p.y -= p.speed;
+                p.x += p.drift + Math.sin(p.y * 0.012) * 0.6;
+                drawPetal(p);
+            });
+
+            requestAnimationFrame(animatePetals);
+        }
+
+        /* ── OVERLAY / GIFT OPEN ── */
+        const overlay     = document.getElementById('overlay');
+        const mainContent = document.getElementById('main-content');
+        const playBtn     = document.getElementById('playBtn');
+        const musicDisc   = document.getElementById('musicDisc');
+        const trackTitle  = document.getElementById('trackTitle');
+        const trackArtist = document.getElementById('trackArtist');
+
+        /* ── PLAYLIST (file lokal) ── */
+        const playlist = [
+            { title: 'Bahagia',       artist: 'GAC',          src: 'song1.mp3', emoji: '🌼' },
+            { title: 'Eighteen',      artist: 'Henry Moodie', src: 'song2.mp3', emoji: '🎂' },
+            { title: 'Manusia Kuat',  artist: 'Tulus',        src: 'song3.mp3', emoji: '💪' },
+        ];
+        let currentTrack = 1; // mulai dari song2
+        let isPlaying = false;
+        const audio = document.getElementById('audioPlayer');
+
+        /* render daftar lagu (spotify-style) */
+        const trackListEl = document.getElementById('trackList');
+        playlist.forEach((t, i) => {
+            const row = document.createElement('div');
+            row.className = 'track-row';
+            row.dataset.index = i;
+            row.innerHTML = `
+                <div class="track-num"><span>${i + 1}</span></div>
+                <div class="track-thumb">${t.emoji}</div>
+                <div class="track-meta">
+                    <div class="tm-title">${t.title}</div>
+                    <div class="tm-artist">${t.artist}</div>
+                </div>
+                <div class="track-play">▶</div>`;
+            row.addEventListener('click', () => loadTrack(i, true));
+            trackListEl.appendChild(row);
+        });
+
+        function updateTrackHighlight() {
+            document.querySelectorAll('.track-row').forEach(r => {
+                const active = Number(r.dataset.index) === currentTrack;
+                r.classList.toggle('active', active);
+                const play = r.querySelector('.track-play');
+                if (play) play.textContent = (active && isPlaying) ? '⏸' : '▶';
+            });
+            playBtn.textContent = isPlaying ? '⏸' : '▶';
+            musicDisc.classList.toggle('playing', isPlaying);
+        }
+
+        /* ── AUDIO EVENTS ── */
+        audio.addEventListener('play',  () => { isPlaying = true;  updateTrackHighlight(); });
+        audio.addEventListener('pause', () => { isPlaying = false; updateTrackHighlight(); });
+        audio.addEventListener('ended', () => nextTrack());
+
+        function loadTrack(i, autoplay) {
+            currentTrack = (i + playlist.length) % playlist.length;
+            const t = playlist[currentTrack];
+            trackTitle.textContent = t.title;
+            trackArtist.textContent = t.artist;
+            audio.src = t.src;
+            if (autoplay) audio.play().catch(() => {});
+            updateTrackHighlight();
+        }
+
+        function nextTrack() { loadTrack(currentTrack + 1, true); }
+        function prevTrack() { loadTrack(currentTrack - 1, true); }
+
+        loadTrack(currentTrack, false);
+
+        overlay.addEventListener('click', openGift);
+
+        function openGift() {
+            overlay.classList.add('hidden');
+
+            mainContent.classList.add('visible');
+            requestAnimationFrame(() => {
+                requestAnimationFrame(() => {
+                    mainContent.classList.add('fade-in');
+                });
+            });
+
+            loadTrack(currentTrack, true);
+
+            animating = true;
+            animatePetals();
+            initScrollReveal();
+        }
+
+        /* ── MUSIC TOGGLE ── */
+        function toggleMusic() {
+            if (audio.paused) audio.play().catch(() => {});
+            else audio.pause();
+        }
+
+        /* ── FLOWER GARDEN ── */
+        function showFlowerMessage(el, message) {
+            document.querySelectorAll('.flower-item').forEach(f => f.classList.remove('bloomed'));
+            el.classList.add('bloomed');
+
+            const msg = document.getElementById('garden-message');
+            msg.style.opacity = '0';
+            setTimeout(() => {
+                msg.textContent = message;
+                msg.style.opacity = '1';
+            }, 300);
+        }
+
+        /* ── SCROLL REVEAL ── */
+        function initScrollReveal() {
+            const elements = document.querySelectorAll('.reveal');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        const delay = entry.target.closest('.grid-container')
+                            ? Array.from(entry.target.parentElement.children).indexOf(entry.target) * 80
+                            : 0;
+                        setTimeout(() => entry.target.classList.add('visible'), delay);
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+            elements.forEach(el => observer.observe(el));
+        }
+
+        /* ── REDUCED MOTION ── */
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
+        }
+    </script>
+</body>
+</html>
